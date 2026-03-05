@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lakes Region Closings Report | Cisneros Realty Group</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1B2A4A;
+    --navy-light: #243660;
+    --gold: #C8A96E;
+    --gold-light: #E8D5B0;
+    --cream: #FAF8F4;
+    --white: #FFFFFF;
+    --gray-100: #F4F2EE;
+    --gray-200: #E8E4DC;
+    --gray-500: #8A8578;
+    --gray-700: #4A4640;
+    --green: #1A6B3C;
+    --green-bg: #EAF5EE;
+    --red: #A82020;
+    --red-bg: #FAF0EF;
+    --neutral-bg: #F0F0F0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--gray-700);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 36px 40px 28px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+  .header-brand {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .brand-eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+  }
+  .brand-tagline {
+    font-size: 12px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+  }
+  .header-meta {
+    text-align: right;
+  }
+  .report-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--gold-light);
+    line-height: 1.2;
+  }
+  .report-date {
+    font-size: 12px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── GOLD DIVIDER ── */
+  .gold-bar {
+    background: var(--gold);
+    height: 2px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: var(--navy-light);
+    padding: 0;
+  }
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item {
+    padding: 20px 0;
+    text-align: center;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    color: var(--gold);
+    line-height: 1;
+    font-weight: 700;
+  }
+  .stat-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.45);
+    margin-top: 6px;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 40px 60px;
+  }
+
+  /* ── FILTER BAR ── */
+  .filter-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+  }
+  .filter-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray-500);
+    font-weight: 600;
+  }
+  .filter-btn {
+    padding: 7px 16px;
+    border-radius: 20px;
+    border: 1px solid var(--gray-200);
+    background: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    color: var(--gray-700);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .filter-btn:hover, .filter-btn.active {
+    background: var(--navy);
+    border-color: var(--navy);
+    color: var(--white);
+  }
+  .filter-btn.active { font-weight: 600; }
+
+  /* ── TABLE ── */
+  .table-wrap {
+    background: var(--white);
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 0 2px 20px rgba(27,42,74,0.07);
+    border: 1px solid var(--gray-200);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  thead tr {
+    background: var(--navy);
+  }
+  thead th {
+    padding: 14px 16px;
+    text-align: left;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition: color 0.2s;
+  }
+  thead th:hover { color: var(--gold); }
+  thead th .sort-icon { opacity: 0.4; margin-left: 4px; font-size: 10px; }
+  thead th.sorted .sort-icon { opacity: 1; color: var(--gold); }
+
+  tbody tr {
+    border-bottom: 1px solid var(--gray-100);
+    transition: background 0.15s;
+    cursor: default;
+  }
+  tbody tr:hover { background: #F8F6F1; }
+  tbody tr:last-child { border-bottom: none; }
+
+  td {
+    padding: 14px 16px;
+    vertical-align: middle;
+    color: var(--gray-700);
+  }
+
+  .td-property { min-width: 180px; }
+  .prop-address {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--navy);
+    line-height: 1.3;
+  }
+  .prop-city {
+    font-size: 11px;
+    color: var(--gray-500);
+    margin-top: 2px;
+    letter-spacing: 0.3px;
+  }
+  .prop-type {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: var(--gray-100);
+    color: var(--gray-500);
+    margin-top: 4px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+  }
+  .prop-water {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 7px;
+    border-radius: 10px;
+    background: #EAF3FA;
+    color: #1A5F8A;
+    margin-top: 4px;
+    font-weight: 500;
+  }
+
+  .td-price { white-space: nowrap; }
+  .price-list { font-size: 12px; color: var(--gray-500); }
+  .price-close { font-size: 14px; font-weight: 600; color: var(--navy); }
+
+  .delta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 14px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    min-width: 90px;
+    justify-content: center;
+  }
+  .delta-up { background: var(--green-bg); color: var(--green); }
+  .delta-down { background: var(--red-bg); color: var(--red); }
+  .delta-flat { background: var(--neutral-bg); color: var(--gray-500); }
+  .delta-arrow { font-size: 14px; }
+
+  .td-meta { font-size: 12px; }
+  .meta-dom { font-weight: 600; color: var(--navy); }
+  .meta-sub { font-size: 11px; color: var(--gray-500); margin-top: 2px; }
+
+  .beds-baths { font-size: 12px; color: var(--gray-700); }
+  .sqft-val { font-size: 12px; color: var(--gray-700); }
+  .ppsf-val { font-size: 12px; color: var(--gray-700); }
+
+  /* ── NO RESULTS ── */
+  .no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--gray-500);
+    font-size: 14px;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 32px 40px;
+    margin-top: 0;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: var(--white);
+  }
+  .footer-brand span { color: var(--gold); }
+  .footer-cta {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .footer-cta a {
+    font-size: 12px;
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .footer-cta a:hover { color: var(--gold); }
+  .footer-btn {
+    padding: 10px 24px;
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .footer-btn:hover { background: var(--gold-light); }
+  .footer-disclaimer {
+    font-size: 10px;
+    color: rgba(255,255,255,0.25);
+    max-width: 1200px;
+    margin: 16px auto 0;
+    padding: 0 40px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+  }
+
+  @media (max-width: 768px) {
+    .header-inner { flex-direction: column; align-items: flex-start; padding: 24px 20px; }
+    .header-meta { text-align: left; }
+    .stats-inner { grid-template-columns: repeat(2,1fr); }
+    .main { padding: 24px 16px 40px; }
+    .filter-bar { gap: 8px; }
+    table { font-size: 12px; }
+    td { padding: 10px 10px; }
+    .footer-inner { flex-direction: column; align-items: flex-start; }
+    .footer-disclaimer { padding: 16px 20px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="header-brand">
+      <div class="brand-eyebrow">Lakes Region, New Hampshire</div>
+      <div class="brand-name">Cisneros Realty Group</div>
+      <div class="brand-tagline">Clarity. Protection. Real Estate Done Right.</div>
+    </div>
+    <div class="header-meta">
+      <div class="report-label">Daily Closings Report</div>
+      <div class="report-date" id="reportDate"></div>
+    </div>
+  </div>
+</header>
+
+<div style="background:var(--navy-light)">
+  <div class="gold-bar"></div>
+</div>
+
+<div class="stats-strip">
+  <div class="stats-inner">
+    <div class="stat-item">
+      <div class="stat-number" id="statTotal">—</div>
+      <div class="stat-label">Closings</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="statAvg">—</div>
+      <div class="stat-label">Avg Close Price</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="statDom">—</div>
+      <div class="stat-label">Median Days on Market</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number" id="statOverAsk">—</div>
+      <div class="stat-label">Closed Over Ask</div>
+    </div>
+  </div>
+</div>
+
+<main class="main">
+  <div class="filter-bar">
+    <span class="filter-label">Filter:</span>
+    <button class="filter-btn active" onclick="filterType('all', this)">All</button>
+    <button class="filter-btn" onclick="filterType('Single Family', this)">Single Family</button>
+    <button class="filter-btn" onclick="filterType('Condo', this)">Condo</button>
+    <button class="filter-btn" onclick="filterType('waterfront', this)">Waterfront</button>
+  </div>
+
+  <div class="table-wrap">
+    <table id="closingsTable">
+      <thead>
+        <tr>
+          <th onclick="sortTable('address')">Property <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable('city')">Town <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable('listPrice')">List Price <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable('closePrice')">Close Price <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable('deltaPct')">vs Ask <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable('sqft')">Sq Ft <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable('pricePerSqft')">$/Sq Ft <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable('dom')">Days on Market <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable('activeDate')">Listed <span class="sort-icon">↕</span></th>
+          <th onclick="sortTable('closeDate')">Closed <span class="sort-icon">↕</span></th>
+        </tr>
+      </thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      Cisneros Realty Group <span>|</span> eXp Luxury
+    </div>
+    <div class="footer-cta">
+      <a href="https://cisnerosrealtygroup.com">cisnerosrealtygroup.com</a>
+      <a href="https://cisnerosrealtygroup.com" class="footer-btn">Search Properties &rarr;</a>
+    </div>
+  </div>
+  <div class="footer-disclaimer">
+    Data aggregated courtesy of Cisneros Realty Group. Source: PrimeMLS. For informational purposes only. Not intended as investment advice.
+    All data subject to MLS accuracy. &copy; <span id="yr"></span> Cisneros Realty Group.
+  </div>
+</footer>
+
+<script>
+const DATA = {"records": [{"mls": "5072654", "city": "Alton", "address": "71 Range Road", "type": "Single Family", "beds": 3, "baths": 3.0, "sqft": 2258, "listPrice": 699999, "closePrice": 699999, "deltaDollar": 0, "deltaPct": 0.0, "pricePerSqft": 310.0, "activeDate": "Feb 25, 2026", "closeDate": "Mar 04, 2026", "dom": 7, "waterBody": null, "photo": "https://zimg.paragon.ice.com/ParagonImages/Property/PO/PRIMEMLS/5072654/0/120/90/2b21466ad4ef39d07ea6f8e50119b1d9/0/b82c6a1a86f63213b8b3bafa4654c487/5072654-0f7ad336-92b5-48be-81d0-986889955eb4.JPG"}, {"mls": "5075417", "city": "Tuftonboro", "address": "44 Valley Road", "type": "Single Family", "beds": 3, "baths": 2.0, "sqft": 2426, "listPrice": 1080000, "closePrice": 1080000, "deltaDollar": 0, "deltaPct": 0.0, "pricePerSqft": 445.0, "activeDate": "Mar 03, 2026", "closeDate": "Mar 03, 2026", "dom": 0, "waterBody": null, "photo": "https://zimg.paragon.ice.com/ParagonImages/Property/PO/PRIMEMLS/5075417/0/120/90/19265ef6d46db6bee30c096ffa1ee42c/0/aba547d102fbe8054e00665a22dfc193/5075417-48da2472-25bc-4559-863f-c00847ddd4dc.JPG"}, {"mls": "5069335", "city": "Wolfeboro", "address": "60 North Wakefield Road", "type": "Single Family", "beds": 3, "baths": 2.0, "sqft": 2820, "listPrice": 675000, "closePrice": 600000, "deltaDollar": -75000, "deltaPct": -11.1, "pricePerSqft": 213.0, "activeDate": "Dec 27, 2025", "closeDate": "Mar 03, 2026", "dom": 66, "waterBody": null, "photo": "https://zimg.paragon.ice.com/ParagonImages/Property/PO/PRIMEMLS/5069335/0/120/90/69789c4ca76a03e9fdd30d0f108b7001/0/ef31e3ee19a46dd0ee7027aa02b27040/5069335-930fbd28-756c-4da1-ae4a-7beb82a41e89.JPG"}, {"mls": "5070369", "city": "Laconia", "address": "147 Weirs Boulevard", "type": "Condo", "beds": 2, "baths": 3.0, "sqft": 1482, "listPrice": 419900, "closePrice": 419900, "deltaDollar": 0, "deltaPct": 0.0, "pricePerSqft": 283.0, "activeDate": "Feb 28, 2026", "closeDate": "Mar 03, 2026", "dom": 3, "waterBody": null, "photo": "https://zimg.paragon.ice.com/ParagonImages/Property/PO/PRIMEMLS/5070369/0/120/90/4d9eae10eb3b0c0abf9838dbe9fe734a/0/11e008e32d62173e014248226abbf985/5070369-9568ac47-45c4-4e79-a6ea-43f636d827a4.JPG"}, {"mls": "5067535", "city": "Meredith", "address": "2 Namak Way", "type": "Single Family", "beds": 4, "baths": 5.0, "sqft": 5367, "listPrice": 1395000, "closePrice": 1500000, "deltaDollar": 105000, "deltaPct": 7.5, "pricePerSqft": 279.0, "activeDate": "Dec 08, 2025", "closeDate": "Mar 02, 2026", "dom": 84, "waterBody": null, "photo": "https://zimg.paragon.ice.com/ParagonImages/Property/PO/PRIMEMLS/5067535/0/120/90/d6c5a46626c916ba2fe4f318f474f4d6/0/a5dc339b5822759bd5061d75222c2e78/5067535-bea161d6-f3d7-4b78-99fb-93cba09674ca.JPG"}, {"mls": "5074398", "city": "Laconia", "address": "67 Port Way", "type": "Single Family", "beds": 3, "baths": 3.0, "sqft": 2880, "listPrice": 700000, "closePrice": 725000, "deltaDollar": 25000, "deltaPct": 3.6, "pricePerSqft": 252.0, "activeDate": "Feb 28, 2026", "closeDate": "Mar 02, 2026", "dom": 2, "waterBody": null, "photo": "https://zimg.paragon.ice.com/ParagonImages/Property/PO/PRIMEMLS/5074398/0/120/90/de56af671444cd440b7709b3647fd221/0/2f18f7f5421369a97da2d64e4217fc84/5074398-09e55571-d8f4-44d4-a1f0-66be4a0cc715.JPG"}, {"mls": "5073234", "city": "Meredith", "address": "455 Daniel Webster Highway", "type": "Single Family", "beds": 3, "baths": 2.0, "sqft": 1592, "listPrice": 370000, "closePrice": 370000, "deltaDollar": 0, "deltaPct": 0.0, "pricePerSqft": 232.0, "activeDate": "Feb 04, 2026", "closeDate": "Mar 02, 2026", "dom": 26, "waterBody": null, "photo": "https://zimg.paragon.ice.com/ParagonImages/Property/PO/PRIMEMLS/5073234/0/120/90/87860f32e4d70e60ac657df2e13bb04e/0/acd332f85333d489732fcda16b6ac5f0/5073234-6879d8f0-a137-49ce-aa0c-ab9ed3c927a6.JPG"}, {"mls": "5071768", "city": "Belmont", "address": "10 Greenleaf Court", "type": "Single Family", "beds": 2, "baths": 1.0, "sqft": 876, "listPrice": 294900, "closePrice": 299000, "deltaDollar": 4100, "deltaPct": 1.4, "pricePerSqft": 341.0, "activeDate": "Jan 12, 2026", "closeDate": "Mar 02, 2026", "dom": 49, "waterBody": null, "photo": "https://zimg.paragon.ice.com/ParagonImages/Property/PO/PRIMEMLS/5071768/0/120/90/ba218a1c97992a89c3f5bf3ec2c2cb55/0/c9326c5e649e7bc67790d84bcd40b044/5071768-6128869f-c646-4432-b325-9845fe271b82.JPG"}, {"mls": "5075018", "city": "Gilford", "address": "2696 Lake Shore Road", "type": "Condo", "beds": 3, "baths": 3.0, "sqft": 1568, "listPrice": 1500000, "closePrice": 1500000, "deltaDollar": 0, "deltaPct": 0.0, "pricePerSqft": 957.0, "activeDate": "Feb 24, 2026", "closeDate": "Feb 27, 2026", "dom": 3, "waterBody": null, "photo": "https://zimg.paragon.ice.com/ParagonImages/Property/PO/PRIMEMLS/5075018/0/120/90/595fd626524549c35d2f51f3a8feeaad/0/c8653abd57dc19ad59c68d1f9515ad84/5075018-432fdfd1-1ed1-4caf-9692-9acfbf502a10.JPG"}, {"mls": "5066438", "city": "Wolfeboro", "address": "427 North Main Street", "type": "Single Family", "beds": 5, "baths": 3.0, "sqft": 4669, "listPrice": 995000, "closePrice": 975000, "deltaDollar": -20000, "deltaPct": -2.0, "pricePerSqft": 209.0, "activeDate": "Dec 08, 2025", "closeDate": "Feb 27, 2026", "dom": 81, "waterBody": null, "photo": "https://zimg.paragon.ice.com/ParagonImages/Property/PO/PRIMEMLS/5066438/0/120/90/c77373781cc1018420b044f2de38a318/0/155554a97f782d01760f6b8d99901d84/5066438-337aedd5-8a19-4b82-afb3-93d52a3e0f16.JPG"}, {"mls": "5073136", "city": "Tuftonboro", "address": "12 Lisden Drive", "type": "Single Family", "beds": 3, "baths": 2.0, "sqft": 2110, "listPrice": 895000, "closePrice": 860000, "deltaDollar": -35000, "deltaPct": -3.9, "pricePerSqft": 408.0, "activeDate": "Feb 23, 2026", "closeDate": "Feb 27, 2026", "dom": 4, "waterBody": null, "photo": "https://zimg.paragon.ice.com/ParagonImages/Property/PO/PRIMEMLS/5073136/0/120/90/816db3e23241a93487ad87c7f9ec4226/0/251579ebd8c2d5949f21f723ae58d0db/5073136-273b01f5-ec0d-4329-a238-2153b0b60dc2.JPG"}, {"mls": "5072465", "city": "Gilford", "address": "30 Belknap Mountain Road", "type": "Single Family", "beds": 4, "baths": 3.0, "sqft": 3011, "listPrice": 785500, "closePrice": 785500, "deltaDollar": 0, "deltaPct": 0.0, "pricePerSqft": 261.0, "activeDate": "Jan 23, 2026", "closeDate": "Feb 27, 2026", "dom": 35, "waterBody": null, "photo": "https://zimg.paragon.ice.com/ParagonImages/Property/PO/PRIMEMLS/5072465/0/120/90/60e97018900b591f28d9fbb42ec387f9/0/20e23e785e785479c9743e98eaa27d2b/5072465-3359f698-3f67-4ab0-b85a-64740d04e412.JPG"}, {"mls": "5077781", "city": "Meredith", "address": "20 Granite Ridge", "type": "Condo", "beds": 4, "baths": 3.0, "sqft": 2300, "listPrice": 650000, "closePrice": 664405, "deltaDollar": 14405, "deltaPct": 2.2, "pricePerSqft": 289.0, "activeDate": "Feb 27, 2026", "closeDate": "Feb 27, 2026", "dom": 0, "waterBody": null, "photo": "https://zimg.paragon.ice.com/ParagonImages/Property/PO/PRIMEMLS/5077781/0/120/90/10522397af08dca86314e53e31ceadc4/0/acd14f34bfb20814afa9bc2fb304a3b5/5077781-5023FA8B-D825-486A-A742-2E7CA42B2047.JPG"}, {"mls": "5076271", "city": "Wolfeboro", "address": "41 Fieldstone Road", "type": "Single Family", "beds": 3, "baths": 2.0, "sqft": 1890, "listPrice": 639000, "closePrice": 665000, "deltaDollar": 26000, "deltaPct": 4.1, "pricePerSqft": 352.0, "activeDate": "Feb 23, 2026", "closeDate": "Feb 25, 2026", "dom": 2, "waterBody": null, "photo": "https://zimg.paragon.ice.com/ParagonImages/Property/PO/PRIMEMLS/5076271/0/120/90/caa3704efa414a6352609952391d477e/0/0c292183166f566d60fb4c5620812cf7/5076271-6ec09043-258b-48fa-b639-5d676a5b953f.JPG"}], "summary": {"total": 14, "avgClose": 795986, "medianDom": 5, "overAsk": 5, "reportDate": "March 05, 2026"}};
+
+let allRecords = DATA.records;
+let filtered = [...allRecords];
+let sortKey = 'closeDate';
+let sortDir = -1;
+let activeType = 'all';
+
+function fmt(n) {
+  if (n == null) return '—';
+  return '$' + n.toLocaleString();
+}
+function fmtSmall(n) {
+  if (n == null) return '—';
+  return '$' + Math.round(n).toLocaleString();
+}
+
+function renderStats(records) {
+  const avg = records.length ? Math.round(records.reduce((a,r) => a + r.closePrice, 0) / records.length) : 0;
+  const doms = records.map(r => r.dom).filter(d => d != null).sort((a,b) => a-b);
+  const med = doms.length ? doms[Math.floor(doms.length/2)] : 0;
+  const over = records.filter(r => r.deltaDollar > 0).length;
+  document.getElementById('statTotal').textContent = records.length;
+  document.getElementById('statAvg').textContent = avg ? '$' + avg.toLocaleString() : '—';
+  document.getElementById('statDom').textContent = med + ' days';
+  document.getElementById('statOverAsk').textContent = over + ' of ' + records.length;
+}
+
+function deltaPill(r) {
+  if (r.deltaDollar > 0) {
+    return `<span class="delta-pill delta-up"><span class="delta-arrow">▲</span>${fmt(r.deltaDollar)} &nbsp;+${r.deltaPct}%</span>`;
+  } else if (r.deltaDollar < 0) {
+    return `<span class="delta-pill delta-down"><span class="delta-arrow">▼</span>${fmt(Math.abs(r.deltaDollar))} &nbsp;${r.deltaPct}%</span>`;
+  }
+  return `<span class="delta-pill delta-flat">At Ask</span>`;
+}
+
+function renderTable(records) {
+  const tbody = document.getElementById('tableBody');
+  if (!records.length) {
+    tbody.innerHTML = '<tr><td colspan="9"><div class="no-results">No closings match this filter.</div></td></tr>';
+    return;
+  }
+  tbody.innerHTML = records.map(r => `
+    <tr>
+      <td class="td-property">
+        <div class="prop-address">${r.address}</div>
+        <div>
+          <span class="prop-type">${r.type}</span>
+          ${r.waterBody ? `<span class="prop-water">💧 ${r.waterBody}</span>` : ''}
+        </div>
+      </td>
+      <td style="font-weight:600;font-size:13px;color:var(--navy);white-space:nowrap">${r.city}</td>
+      <td class="td-price">
+        <div class="price-list">${fmt(r.listPrice)}</div>
+      </td>
+      <td class="td-price">
+        <div class="price-close">${fmt(r.closePrice)}</div>
+      </td>
+      <td>${deltaPill(r)}</td>
+      <td><span class="sqft-val">${r.sqft ? r.sqft.toLocaleString() : '—'}</span><br><span class="meta-sub">${r.beds ?? '—'} bd / ${r.baths ?? '—'} ba</span></td>
+      <td><span class="ppsf-val">${r.pricePerSqft ? fmtSmall(r.pricePerSqft) : '—'}</span></td>
+      <td class="td-meta">
+        <div class="meta-dom">${r.dom != null ? r.dom : '—'} days</div>
+      </td>
+      <td class="td-meta"><div>${r.activeDate}</div></td>
+      <td class="td-meta"><div style="font-weight:600">${r.closeDate}</div></td>
+    </tr>
+  `).join('');
+}
+
+function filterType(type, btn) {
+  activeType = type;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  applyFilter();
+}
+
+function applyFilter() {
+  if (activeType === 'all') filtered = [...allRecords];
+  else if (activeType === 'waterfront') filtered = allRecords.filter(r => r.waterBody);
+  else filtered = allRecords.filter(r => r.type === activeType);
+  sortAndRender();
+}
+
+function sortTable(key) {
+  if (sortKey === key) sortDir *= -1;
+  else { sortKey = key; sortDir = -1; }
+  document.querySelectorAll('thead th').forEach(th => th.classList.remove('sorted'));
+  event.currentTarget.classList.add('sorted');
+  sortAndRender();
+}
+
+function sortAndRender() {
+  filtered.sort((a, b) => {
+    let av = a[sortKey], bv = b[sortKey];
+    if (av == null) return 1;
+    if (bv == null) return -1;
+    if (typeof av === 'string') return av.localeCompare(bv) * sortDir;
+    return (av - bv) * sortDir;
+  });
+  renderStats(filtered);
+  renderTable(filtered);
+}
+
+// Init
+document.getElementById('reportDate').textContent = DATA.summary.reportDate;
+document.getElementById('yr').textContent = new Date().getFullYear();
+renderStats(allRecords);
+renderTable(allRecords);
+</script>
+</body>
+</html>
